@@ -1375,3 +1375,374 @@ footer {
   line-height: 1.5;
 }
 
+/* TELA DE PARCELAS */
+
+.installments-page {
+  padding: 20px 0 25px;
+}
+
+.installments-heading .page-icon {
+  margin-top: 5px;
+}
+
+.installments-heading h2,
+.installment-detail-heading h2 {
+  margin: 8px 0 5px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.installments-heading > p,
+.installment-detail-heading > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.loan-summary-card {
+  margin-top: 24px;
+  padding: 21px;
+  border-radius: 17px;
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.loan-summary-card .eyebrow {
+  color: #B9C8D8;
+}
+
+.loan-summary-card h3 {
+  margin: 9px 0 5px;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.loan-demo-label {
+  color: #C4D0DD;
+  font-size: 10px;
+}
+
+.loan-summary-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 19px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.15);
+  color: #C4D0DD;
+  font-size: 10px;
+}
+
+.loan-summary-footer svg {
+  width: 18px;
+  color: var(--orange);
+}
+
+.installment-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.installment-stat {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 13px 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+
+.stat-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 11px;
+  border-radius: 10px;
+}
+
+.stat-icon svg {
+  width: 17px;
+}
+
+.stat-icon.blue {
+  background: #EAF3FC;
+  color: #1976D2;
+}
+
+.stat-icon.green {
+  background: #EAF6EF;
+  color: #20A568;
+}
+
+.stat-icon.red {
+  background: #FCEEEE;
+  color: #D45B5B;
+}
+
+.installment-stat strong {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.installment-stat small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.installment-progress-card {
+  margin-top: 15px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+
+.installment-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.installment-progress-heading span {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.installment-progress-track {
+  height: 8px;
+  margin-top: 13px;
+  border-radius: 10px;
+  background: #EDF1F5;
+  overflow: hidden;
+}
+
+.installment-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 10px;
+  background: var(--green);
+}
+
+.installment-progress-card p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.installment-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 19px;
+}
+
+.installment-actions button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: var(--navy);
+  text-align: left;
+}
+
+.installment-action-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #FFF2E5;
+  color: var(--orange);
+}
+
+.installment-action-icon svg {
+  width: 21px;
+}
+
+.installment-actions button > span:nth-child(2) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.installment-actions strong {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.installment-actions small {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.installment-actions button > svg {
+  width: 17px;
+  color: #AAB4BF;
+}
+
+.installment-detail-heading {
+  margin: 27px 0 22px;
+}
+
+.installment-detail-card {
+  padding: 22px 17px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.installment-detail-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.installment-detail-card > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* PERFIL */
+
+.profile-modal-content {
+  padding-top: 10px;
+}
+
+.profile-avatar {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #EAF1F8;
+  color: var(--navy);
+}
+
+.profile-avatar svg {
+  width: 30px;
+  height: 30px;
+}
+
+.profile-modal-content > .eyebrow,
+.profile-modal-content > h2,
+.profile-subtitle {
+  text-align: center;
+}
+
+.profile-modal-content > h2 {
+  margin: 7px 0 5px;
+  font-size: 21px;
+}
+
+.profile-subtitle {
+  margin: 0 0 19px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.profile-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--border);
+  background: #FFFFFF;
+}
+
+.profile-field:last-child {
+  border-bottom: 0;
+}
+
+.profile-field span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.profile-field span svg {
+  width: 14px;
+  height: 14px;
+  color: var(--blue);
+}
+
+.profile-field strong {
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.profile-help-button {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.profile-help-button svg {
+  width: 18px;
+}
+
+.profile-demo-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.modal-help-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+  border-radius: 14px;
+  background: #FFF2E5;
+  color: var(--orange);
+}
+
+.modal-help-icon svg {
+  width: 23px;
+}
+
