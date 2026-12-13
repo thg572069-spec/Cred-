@@ -5,7 +5,7 @@ import {
   CalendarDays, Bell, Eye, EyeOff, ChevronRight,
   ShieldCheck, Wallet, UserRound, X, ArrowDownLeft,
   ArrowUpRight, Clock3, QrCode, KeyRound,
-  AlertCircle, Send, Copy, Plus, Search, LockKeyhole
+  AlertCircle, Send, Plus, Search, LockKeyhole
 } from "lucide-react";
 import "./styles.css";
 
@@ -15,6 +15,7 @@ export default function App() {
   const [modal, setModal] = useState("");
   const [pixSection, setPixSection] = useState("");
   const [pixMessage, setPixMessage] = useState("");
+  const [proposalSent, setProposalSent] = useState(false);
 
   const services = [
     { name: "Pix", description: "Transferir e receber", icon: ArrowLeftRight },
@@ -26,39 +27,14 @@ export default function App() {
   const transactions = [];
 
   const pixOptions = [
-    {
-      name: "Transferir via Pix",
-      description: "Envie dinheiro usando uma chave Pix.",
-      icon: Send,
-      section: "transferir"
-    },
-    {
-      name: "Receber via Pix",
-      description: "Receba dinheiro de outras pessoas.",
-      icon: QrCode,
-      section: "receber"
-    },
-    {
-      name: "Minhas chaves",
-      description: "Consulte e gerencie suas chaves.",
-      icon: KeyRound,
-      section: "chaves"
-    },
-    {
-      name: "Contestações",
-      description: "Consulte problemas com transações.",
-      icon: AlertCircle,
-      section: "contestacoes"
-    }
+    { name: "Transferir via Pix", description: "Envie dinheiro usando uma chave Pix.", icon: Send, section: "transferir" },
+    { name: "Receber via Pix", description: "Receba dinheiro de outras pessoas.", icon: QrCode, section: "receber" },
+    { name: "Minhas chaves", description: "Consulte e gerencie suas chaves.", icon: KeyRound, section: "chaves" },
+    { name: "Contestações", description: "Consulte problemas com transações.", icon: AlertCircle, section: "contestacoes" }
   ];
 
   function openPage(name) {
     setPage(name);
-    setPixSection("");
-    setPixMessage("");
-  }
-
-  function backToPix() {
     setPixSection("");
     setPixMessage("");
   }
@@ -76,14 +52,7 @@ export default function App() {
 
           <div className="pix-options">
             {pixOptions.map(({ name, description, icon: Icon, section }) => (
-              <button
-                className="pix-option-card"
-                key={section}
-                onClick={() => {
-                  setPixSection(section);
-                  setPixMessage("");
-                }}
-              >
+              <button className="pix-option-card" key={section} onClick={() => setPixSection(section)}>
                 <span className="pix-option-icon"><Icon /></span>
                 <span className="pix-option-text">
                   <strong>{name}</strong>
@@ -119,7 +88,7 @@ export default function App() {
 
     return (
       <section className="pix-detail">
-        <button className="back-button" onClick={backToPix}>
+        <button className="back-button" onClick={() => setPixSection("")}>
           <ChevronRight /> Voltar para Pix
         </button>
 
@@ -135,13 +104,10 @@ export default function App() {
         </div>
 
         {pixSection === "transferir" && (
-          <form
-            className="pix-form"
-            onSubmit={(event) => {
-              event.preventDefault();
-              setPixMessage("Simulação preenchida! Nenhum Pix foi enviado. A integração bancária será desenvolvida posteriormente.");
-            }}
-          >
+          <form className="pix-form" onSubmit={event => {
+            event.preventDefault();
+            setPixMessage("Simulação preenchida! Nenhum Pix foi enviado. A integração bancária será desenvolvida posteriormente.");
+          }}>
             <label>Tipo de chave</label>
             <select required defaultValue="">
               <option value="" disabled>Selecione o tipo de chave</option>
@@ -178,19 +144,13 @@ export default function App() {
           <div className="pix-information-card">
             <div className="pix-large-icon"><QrCode /></div>
             <h3>Receba com Pix</h3>
-            <p>
-              Aqui você poderá gerar um QR Code ou compartilhar uma chave
-              para receber pagamentos.
-            </p>
+            <p>Aqui você poderá gerar um QR Code ou compartilhar uma chave para receber pagamentos.</p>
             <div className="pix-qr-placeholder">
               <QrCode />
               <span>QR CODE</span>
               <small>Disponível após integração Pix</small>
             </div>
-            <button
-              className="pix-primary-button"
-              onClick={() => setPixMessage("A geração de QR Code estará disponível quando o Cred+ tiver integração Pix.")}
-            >
+            <button className="pix-primary-button" onClick={() => setPixMessage("A geração de QR Code estará disponível quando o Cred+ tiver integração Pix.")}>
               Gerar QR Code <ChevronRight />
             </button>
           </div>
@@ -201,17 +161,12 @@ export default function App() {
             <div className="pix-large-icon"><KeyRound /></div>
             <h3>Suas chaves Pix</h3>
             <p>As chaves cadastradas na sua conta aparecerão nesta área.</p>
-
             <div className="pix-empty-state">
               <KeyRound />
               <strong>Nenhuma chave cadastrada</strong>
               <span>As chaves Pix serão exibidas aqui após a integração bancária.</span>
             </div>
-
-            <button
-              className="pix-primary-button"
-              onClick={() => setPixMessage("O cadastro de chaves será habilitado após a integração com um provedor Pix.")}
-            >
+            <button className="pix-primary-button" onClick={() => setPixMessage("O cadastro de chaves será habilitado após a integração com um provedor Pix.")}>
               <Plus /> Adicionar chave
             </button>
           </div>
@@ -221,21 +176,13 @@ export default function App() {
           <div className="pix-information-card">
             <div className="pix-large-icon"><AlertCircle /></div>
             <h3>Contestações Pix</h3>
-            <p>
-              Consulte situações relacionadas a transferências que você
-              deseja questionar.
-            </p>
-
+            <p>Consulte situações relacionadas a transferências que você deseja questionar.</p>
             <div className="pix-empty-state">
               <Search />
               <strong>Nenhuma contestação encontrada</strong>
               <span>Quando houver registros, eles aparecerão nesta área.</span>
             </div>
-
-            <button
-              className="pix-primary-button"
-              onClick={() => setPixMessage("O registro de contestações será habilitado após a integração do sistema.")}
-            >
+            <button className="pix-primary-button" onClick={() => setPixMessage("O registro de contestações será habilitado após a integração do sistema.")}>
               Registrar contestação <ChevronRight />
             </button>
           </div>
@@ -257,8 +204,87 @@ export default function App() {
     );
   }
 
+  function renderCredits() {
+    return (
+      <section className="credits-page">
+        <div className="credits-heading">
+          <div className="page-icon"><HandCoins /></div>
+          <span className="eyebrow">SOLUÇÕES FINANCEIRAS</span>
+          <h2>Créditos</h2>
+          <p>Consulte suas propostas e acompanhe suas solicitações.</p>
+        </div>
+
+        <div className="credits-available">
+          <div className="credits-card-heading">
+            <div>
+              <span className="eyebrow">ÁREA DO CLIENTE</span>
+              <h3>Propostas disponíveis</h3>
+            </div>
+            <HandCoins />
+          </div>
+
+          <div className="credits-empty">
+            <div className="credits-empty-icon"><FileText /></div>
+            <strong>Nenhuma proposta disponível</strong>
+            <p>
+              No momento, não há propostas de crédito disponíveis
+              para consulta. Você pode solicitar uma análise.
+            </p>
+          </div>
+        </div>
+
+        <div className="request-credit-card">
+          <div className="request-credit-icon"><HandCoins /></div>
+          <span className="eyebrow">QUER SOLICITAR CRÉDITO?</span>
+          <h3>Vamos analisar sua solicitação.</h3>
+          <p>
+            Envie uma solicitação para que nossa equipe possa
+            avaliar as possibilidades disponíveis.
+          </p>
+
+          <button
+            className="request-credit-button"
+            onClick={() => setProposalSent(true)}
+            disabled={proposalSent}
+          >
+            {proposalSent ? "Solicitação enviada" : "Solicitar proposta"}
+            {proposalSent ? <ShieldCheck /> : <ChevronRight />}
+          </button>
+        </div>
+
+        {proposalSent && (
+          <div className="proposal-success">
+            <div className="proposal-success-icon"><ShieldCheck /></div>
+            <div>
+              <strong>Solicitação enviada com sucesso!</strong>
+              <p>
+                Recebemos sua solicitação e ela será analisada pela
+                nossa equipe. Aguarde nosso retorno em até 2 horas.
+              </p>
+              <small>Esta é uma confirmação demonstrativa.</small>
+            </div>
+          </div>
+        )}
+
+        <div className="credits-security">
+          <ShieldCheck />
+          <div>
+            <strong>Transparência e segurança</strong>
+            <p>As condições de qualquer proposta deverão ser apresentadas antes da contratação.</p>
+          </div>
+        </div>
+
+        <div className="pix-demo-warning">
+          <LockKeyhole />
+          <span>Ambiente demonstrativo. A solicitação não é enviada a uma instituição financeira.</span>
+        </div>
+      </section>
+    );
+  }
+
   function content() {
     if (page === "Pix") return renderPix();
+    if (page === "Créditos") return renderCredits();
 
     if (page === "Início") {
       return (
@@ -327,22 +353,7 @@ export default function App() {
                   <p>Suas movimentações aparecerão aqui.</p>
                 </div>
               </div>
-            ) : (
-              transactions.map((item, index) => (
-                <div className="transaction-row" key={index}>
-                  <span className="transaction-icon">
-                    {item.type === "entrada" ? <ArrowDownLeft /> : <ArrowUpRight />}
-                  </span>
-                  <div className="transaction-info">
-                    <strong>{item.description}</strong>
-                    <small>{item.date}</small>
-                  </div>
-                  <strong className={item.type === "entrada" ? "positive" : "negative"}>
-                    {item.type === "entrada" ? "+" : "-"} R$ {item.value}
-                  </strong>
-                </div>
-              ))
-            )}
+            ) : null}
           </section>
 
           <section className="security-note">
@@ -357,14 +368,12 @@ export default function App() {
     }
 
     const descriptions = {
-      Créditos: "Consulte propostas e simulações de crédito.",
       Contratos: "Consulte seus documentos e contratos.",
       Parcelas: "Acompanhe vencimentos e pagamentos.",
       Extrato: "Acompanhe todas as movimentações da sua conta."
     };
 
     const icons = {
-      Créditos: HandCoins,
       Contratos: FileText,
       Parcelas: CalendarDays,
       Extrato: Clock3
@@ -381,14 +390,6 @@ export default function App() {
         <span className="eyebrow">ÁREA DO CLIENTE</span>
         <h2>{page}</h2>
         <p>{descriptions[page]}</p>
-
-        {page === "Créditos" && (
-          <div className="empty-state">
-            <HandCoins />
-            <h3>Propostas de crédito</h3>
-            <p>As propostas serão apresentadas aqui quando estiverem disponíveis.</p>
-          </div>
-        )}
 
         {page === "Contratos" && (
           <div className="empty-state">
@@ -437,11 +438,13 @@ export default function App() {
           </div>
         </div>
 
-        <div className="welcome">
-          <span>Bem-vindo ao Cred+</span>
-          <h1>Olá, cliente!</h1>
-          <p>Sua vida financeira em um só lugar.</p>
-        </div>
+        {page === "Início" && (
+          <div className="welcome">
+            <span>Bem-vindo ao Cred+</span>
+            <h1>Olá, cliente!</h1>
+            <p>Sua vida financeira em um só lugar.</p>
+          </div>
+        )}
       </header>
 
       <main className="main">
@@ -466,9 +469,7 @@ export default function App() {
       {modal && (
         <div className="modal-backdrop" onClick={() => setModal("")}>
           <div className="modal" onClick={event => event.stopPropagation()}>
-            <button className="close-modal" onClick={() => setModal("")}>
-              <X />
-            </button>
+            <button className="close-modal" onClick={() => setModal("")}><X /></button>
             <h2>{modal}</h2>
             <p>
               {modal === "Meu perfil"
