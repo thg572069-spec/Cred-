@@ -1,447 +1,210 @@
+
 import { useState } from "react";
 import {
-  Home, CreditCard, Users, UserRound, Bell, Search, Moon,
-  Headphones, Eye, EyeOff, Settings, Copy, ChevronRight,
-  CalendarDays, ArrowLeftRight, ReceiptText, HandCoins,
-  Gift, Wallet, QrCode, Send, FileText, CircleHelp,
-  X, Check, Sparkles, ShieldCheck
+  Home, ArrowLeftRight, HandCoins, FileText,
+  CalendarDays, Bell, Eye, EyeOff, ChevronRight,
+  ShieldCheck, Wallet, X
 } from "lucide-react";
-
-const services = [
-  { title: "Crédito parcelado", subtitle: "Consulte opções", icon: CalendarDays, color: "orange", tab: "Crédito" },
-  { title: "Transferir", subtitle: "Pix demonstrativo", icon: ArrowLeftRight, color: "blue", tab: "Pix" },
-  { title: "Extrato da conta", subtitle: "Veja movimentações", icon: ReceiptText, color: "green", tab: "Extrato" },
-  { title: "Empréstimos", subtitle: "Consulte simulações", icon: HandCoins, color: "orange", tab: "Crédito" },
-  { title: "Contratos", subtitle: "Seus documentos", icon: FileText, color: "blue", tab: "Contratos" },
-  { title: "Cartão Cred+", subtitle: "Em breve", icon: CreditCard, color: "gray", tab: "Cartão", soon: true },
-];
-
-const movements = [
-  { title: "Crédito demonstrativo", date: "Hoje • 10:42", amount: "+ R$ 250,00", type: "in" },
-  { title: "Pagamento demonstrativo", date: "Ontem • 16:20", amount: "- R$ 89,90", type: "out" },
-  { title: "Transferência demonstrativa", date: "12 dez • 09:15", amount: "- R$ 35,00", type: "out" },
-];
+import "./styles.css";
 
 export default function App() {
-  const [tab, setTab] = useState("Início");
+  const [page, setPage] = useState("Início");
+  const [showBalance, setShowBalance] = useState(true);
   const [modal, setModal] = useState("");
-  const [visible, setVisible] = useState(true);
-  const [notice, setNotice] = useState("");
-  const [pixKey, setPixKey] = useState("");
-  const [pixValue, setPixValue] = useState("");
-  const [copied, setCopied] = useState(false);
 
-  function notify(message) {
-    setNotice(message);
-    window.setTimeout(() => setNotice(""), 3000);
+  const services = [
+    { name: "Pix", description: "Transferir e receber", icon: ArrowLeftRight },
+    { name: "Créditos", description: "Consultar propostas", icon: HandCoins },
+    { name: "Contratos", description: "Consultar documentos", icon: FileText },
+    { name: "Parcelas", description: "Consultar pagamentos", icon: CalendarDays }
+  ];
+
+  function openService(name) {
+    setPage(name);
   }
 
-  function closeModal() {
-    setModal("");
-    setPixKey("");
-    setPixValue("");
-  }
-
-  function copyAccount() {
-    navigator.clipboard?.writeText("00012345-6");
-    setCopied(true);
-    notify("Número demonstrativo copiado!");
-  }
-
-  function submitPix(event) {
-    event.preventDefault();
-    closeModal();
-    notify("Simulação concluída. Nenhum Pix foi enviado.");
-  }
-
-  function renderMovements() {
-    return (
-      <div className="movement-list">
-        {movements.map((item, index) => (
-          <div className="movement-row" key={index}>
-            <div className={`movement-icon ${item.type}`}>
-              {item.type === "in" ? <ArrowLeftRight /> : <Send />}
-            </div>
-            <div className="movement-info">
-              <strong>{item.title}</strong>
-              <span>{item.date}</span>
-            </div>
-            <strong className={`movement-value ${item.type}`}>{item.amount}</strong>
-          </div>
-        ))}
-        <p className="demo-caption">Movimentações fictícias para demonstração.</p>
-      </div>
-    );
-  }
-
-  function renderPage() {
-    if (tab === "Início") {
+  function content() {
+    if (page === "Início") {
       return (
         <>
-          <section className="account-card">
-            <div className="account-title">
-              <div className="account-heading">
-                <h2>Carteira+</h2>
-                <button onClick={() => setVisible(!visible)} aria-label="Mostrar saldo">
-                  {visible ? <Eye /> : <EyeOff />}
-                </button>
-                <button onClick={() => setModal("settings")} aria-label="Configurações">
-                  <Settings />
-                </button>
-              </div>
-              <button className="account-number" onClick={copyAccount}>
-                Conta+: 00012345-6
-                {copied ? <Check /> : <Copy />}
-              </button>
-            </div>
-
-            <div className="balance-columns">
-              <div className="balance-column available">
-                <span>Saldo disponível</span>
-                <strong>{visible ? "R$ 0,00" : "••••••"}</strong>
-              </div>
-              <div className="balance-column">
-                <span>Em processamento</span>
-                <strong>{visible ? "R$ 0,00" : "••••••"}</strong>
-              </div>
-              <div className="balance-column reserved">
-                <span>Saldo reservado</span>
-                <strong>{visible ? "R$ 0,00" : "••••••"}</strong>
-              </div>
-            </div>
-            <span className="account-demo">CONTA DE DEMONSTRAÇÃO</span>
-          </section>
-
-          <section className="promo-card">
-            <div className="promo-copy">
-              <span className="promo-label">NOVIDADE CRED+</span>
-              <h2>Seu dinheiro,<br />seus planos.</h2>
-              <p>Conheça as soluções financeiras Cred+.</p>
-              <button onClick={() => setTab("Crédito")}>
-                Conhecer agora <ChevronRight />
-              </button>
-            </div>
-            <div className="promo-art">
-              <div className="promo-card-shape back-card">
-                <span>C+</span>
-              </div>
-              <div className="promo-card-shape front-card">
-                <span className="card-chip" />
-                <strong>cred+</strong>
-                <small>CONTA DIGITAL</small>
-              </div>
-              <Sparkles className="promo-sparkle" />
-            </div>
-          </section>
-
-          <div className="carousel-dots">
-            <span className="selected" />
-            <span />
-            <span />
-          </div>
-
-          <section className="services-section">
-            <div className="services-grid">
-              {services.map((service) => {
-                const Icon = service.icon;
-                return (
-                  <button
-                    className="service-item"
-                    key={service.title}
-                    onClick={() => {
-                      if (service.tab === "Cartão") {
-                        setModal("card");
-                      } else {
-                        setTab(service.tab);
-                      }
-                    }}
-                  >
-                    {service.soon && <span className="soon-label">EM BREVE!</span>}
-                    <span className={`service-icon ${service.color}`}>
-                      <Icon />
-                    </span>
-                    <strong>{service.title}</strong>
-                    <small>{service.subtitle}</small>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          <section className="home-movements">
-            <div className="section-title">
+          <section className="balance-card">
+            <div className="balance-top">
               <div>
-                <span className="section-kicker">ACOMPANHAMENTO</span>
-                <h2>Últimas movimentações</h2>
+                <span className="eyebrow">SALDO DISPONÍVEL</span>
+                <h2>{showBalance ? "R$ 0,00" : "••••••"}</h2>
               </div>
-              <button onClick={() => setTab("Extrato")}>Ver todas <ChevronRight /></button>
+              <button className="eye-button" onClick={() => setShowBalance(!showBalance)}>
+                {showBalance ? <Eye /> : <EyeOff />}
+              </button>
             </div>
-            {renderMovements()}
+            <div className="balance-bottom">
+              <span>Conta demonstrativa</span>
+              <span>Cred+</span>
+            </div>
+          </section>
+
+          <section className="quick-section">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">ÁREA FINANCEIRA</span>
+                <h2>O que deseja fazer?</h2>
+              </div>
+            </div>
+
+            <div className="service-grid">
+              {services.map(({ name, description, icon: Icon }) => (
+                <button className="service-card" key={name} onClick={() => openService(name)}>
+                  <span className="service-icon"><Icon /></span>
+                  <strong>{name}</strong>
+                  <small>{description}</small>
+                  <ChevronRight className="service-arrow" />
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="credit-banner">
+            <div>
+              <span className="eyebrow">SOLUÇÕES CRED+</span>
+              <h2>Crédito para seus planos.</h2>
+              <p>Consulte as propostas disponíveis no ambiente demonstrativo.</p>
+              <button onClick={() => openService("Créditos")}>
+                Ver créditos <ChevronRight />
+              </button>
+            </div>
+            <div className="banner-icon"><HandCoins /></div>
+          </section>
+
+          <section className="security-note">
+            <ShieldCheck />
+            <div>
+              <strong>Segurança e transparência</strong>
+              <p>Seus serviços financeiros em um só lugar.</p>
+            </div>
           </section>
         </>
       );
     }
 
-    if (tab === "MAIS Card" || tab === "Cartão") {
-      return (
-        <section className="inner-page">
-          <span className="section-kicker">CRED+ CARD</span>
-          <h2>Seu cartão Cred+</h2>
-          <p>Uma nova experiência para organizar sua vida financeira.</p>
-          <div className="large-card-preview">
-            <span>C+</span>
-            <strong>cred+</strong>
-            <small>CONTA DIGITAL</small>
-            <div className="card-decoration" />
-          </div>
-          <div className="info-panel">
-            <h3>Cartão em desenvolvimento</h3>
-            <p>Esta área será ativada quando o produto de cartão estiver disponível.</p>
-          </div>
-        </section>
-      );
-    }
+    const descriptions = {
+      Pix: "Área de transferências e recebimentos.",
+      Créditos: "Consulte propostas e simulações de crédito.",
+      Contratos: "Consulte seus documentos e contratos.",
+      Parcelas: "Acompanhe vencimentos e pagamentos de parcelas."
+    };
 
-    if (tab === "Indicar") {
-      return (
-        <section className="inner-page">
-          <span className="section-kicker">PROGRAMA CRED+</span>
-          <div className="referral-illustration"><Gift /></div>
-          <h2>Indique e ganhe</h2>
-          <p>Compartilhe o Cred+ com seus amigos e conheça nosso programa de indicação.</p>
-          <div className="referral-code">
-            <span>SEU CÓDIGO DEMONSTRATIVO</span>
-            <strong>CREDMAIS-DEMO</strong>
-            <button onClick={() => {
-              navigator.clipboard?.writeText("CREDMAIS-DEMO");
-              notify("Código demonstrativo copiado!");
-            }}>
-              <Copy /> Copiar código
+    const icons = {
+      Pix: ArrowLeftRight,
+      Créditos: HandCoins,
+      Contratos: FileText,
+      Parcelas: CalendarDays
+    };
+
+    const Icon = icons[page] || Wallet;
+
+    return (
+      <section className="inner-page">
+        <button className="back-button" onClick={() => setPage("Início")}>
+          <ChevronRight /> Voltar ao início
+        </button>
+
+        <div className="page-icon"><Icon /></div>
+        <span className="eyebrow">ÁREA DO CLIENTE</span>
+        <h2>{page}</h2>
+        <p>{descriptions[page]}</p>
+
+        {page === "Pix" && (
+          <div className="action-list">
+            <button onClick={() => setModal("Enviar Pix")}>
+              <ArrowLeftRight /> Transferir via Pix <ChevronRight />
+            </button>
+            <button onClick={() => setModal("Receber Pix")}>
+              <Wallet /> Receber Pix <ChevronRight />
             </button>
           </div>
-          <p className="demo-caption">Este código não gera recompensas reais.</p>
-        </section>
-      );
-    }
+        )}
 
-    if (tab === "Perfil") {
-      return (
-        <section className="inner-page">
-          <span className="section-kicker">ÁREA DO CLIENTE</span>
-          <h2>Meu perfil</h2>
-          <div className="profile-card">
-            <div className="profile-avatar"><UserRound /></div>
-            <div>
-              <strong>Usuário demonstrativo</strong>
-              <span>Conta de teste Cred+</span>
-            </div>
-          </div>
-          <div className="profile-options">
-            <button onClick={() => setModal("settings")}><Settings /> Configurações <ChevronRight /></button>
-            <button onClick={() => notify("Central de ajuda demonstrativa.")}><CircleHelp /> Ajuda e suporte <ChevronRight /></button>
-            <button onClick={() => notify("Ambiente de demonstração protegido.")}><ShieldCheck /> Segurança <ChevronRight /></button>
-          </div>
-        </section>
-      );
-    }
-
-    if (tab === "Crédito") {
-      return (
-        <section className="inner-page">
-          <span className="section-kicker">SOLUÇÕES CRED+</span>
-          <h2>Crédito para seus planos.</h2>
-          <p>Consulte as opções ilustrativas desta demonstração.</p>
-          <div className="credit-panel">
+        {page === "Créditos" && (
+          <div className="empty-state">
             <HandCoins />
-            <h3>Encontre possibilidades para seus projetos.</h3>
-            <p>As propostas abaixo são apenas exemplos visuais.</p>
+            <h3>Propostas de crédito</h3>
+            <p>As propostas serão apresentadas aqui quando estiverem disponíveis.</p>
           </div>
-          <div className="profile-options">
-            <button onClick={() => setModal("proposal")}><Wallet /> Crédito pessoal <ChevronRight /></button>
-            <button onClick={() => setModal("proposal")}><CalendarDays /> Crédito parcelado <ChevronRight /></button>
-            <button onClick={() => setTab("Contratos")}><FileText /> Meus contratos <ChevronRight /></button>
-          </div>
-          <p className="demo-caption">Não existem ofertas ou contratações reais nesta versão.</p>
-        </section>
-      );
-    }
+        )}
 
-    if (tab === "Pix") {
-      return (
-        <section className="inner-page">
-          <span className="section-kicker">TRANSFERÊNCIAS</span>
-          <h2>Área Pix</h2>
-          <p>Teste a experiência de transferência em ambiente demonstrativo.</p>
-          <div className="profile-options">
-            <button onClick={() => setModal("pix")}><Send /> Simular envio de Pix <ChevronRight /></button>
-            <button onClick={() => notify("Chave fictícia: credmais@demo.com")}><Copy /> Minha chave Pix <ChevronRight /></button>
-            <button onClick={() => notify("Recurso demonstrativo.")}><QrCode /> Receber por QR Code <ChevronRight /></button>
-          </div>
-          <p className="demo-caption">Nenhuma transferência será realizada.</p>
-        </section>
-      );
-    }
-
-    if (tab === "Extrato") {
-      return (
-        <section className="inner-page">
-          <span className="section-kicker">MOVIMENTAÇÕES</span>
-          <h2>Extrato da conta</h2>
-          <p>Histórico fictício da conta de demonstração.</p>
-          {renderMovements()}
-        </section>
-      );
-    }
-
-    if (tab === "Contratos") {
-      return (
-        <section className="inner-page">
-          <span className="section-kicker">DOCUMENTOS</span>
-          <h2>Meus contratos</h2>
-          <div className="empty-panel">
+        {page === "Contratos" && (
+          <div className="empty-state">
             <FileText />
             <h3>Nenhum contrato disponível</h3>
-            <p>Os documentos demonstrativos aparecerão nesta área.</p>
+            <p>Seus contratos poderão ser consultados nesta área.</p>
           </div>
-        </section>
-      );
-    }
+        )}
 
-    return null;
+        {page === "Parcelas" && (
+          <div className="empty-state">
+            <CalendarDays />
+            <h3>Pagamentos de parcelas</h3>
+            <p>Seus vencimentos e pagamentos aparecerão aqui.</p>
+          </div>
+        )}
+      </section>
+    );
   }
 
-  const navItems = [
-    { label: "Início", icon: Home },
-    { label: "MAIS Card", icon: CreditCard },
-    { label: "Serviços", icon: Users },
-    { label: "Indicar", icon: Send },
-    { label: "Perfil", icon: UserRound },
-  ];
-
   return (
-    <div className="app-shell">
-      <div className="demo-strip">
-        <ShieldCheck size={13} />
-        AMBIENTE DE DEMONSTRAÇÃO • SEM OPERAÇÕES REAIS
+    <div className="app">
+      <div className="demo-notice">
+        <ShieldCheck size={14} />
+        AMBIENTE DE DEMONSTRAÇÃO
       </div>
 
-      <header className="bank-header">
+      <header className="header">
         <div className="header-top">
-          <div className="cred-logo">
-            <span className="logo-symbol">C+</span>
-            <span>cred<span>+</span></span>
-          </div>
-          <div className="header-tools">
-            <button onClick={() => notify("Tema escuro em desenvolvimento.")}><Moon /></button>
-            <button onClick={() => notify("Central de atendimento demonstrativa.")}><Headphones /></button>
-            <button className="bell-button" onClick={() => notify("Você não tem notificações.")}>
-              <Bell /><i />
-            </button>
-            <button onClick={() => setTab("Perfil")}><Search /></button>
-          </div>
+          <div className="logo">cred<span>+</span></div>
+          <button className="notification" onClick={() => setModal("Notificações")}>
+            <Bell />
+          </button>
         </div>
 
-        <div className="greeting">
-          <div className="greeting-avatar">
-            <UserRound />
-            <span className="camera-dot">+</span>
-          </div>
-          <div>
-            <h1>Olá, seja bem-vindo! <span>👋</span></h1>
-            <p>Aqui você é mais com o Cred+.</p>
-          </div>
+        <div className="welcome">
+          <span>Bem-vindo ao Cred+</span>
+          <h1>Olá! Como podemos ajudar?</h1>
+          <p>Sua vida financeira em um só lugar.</p>
         </div>
       </header>
 
-      <main className="main-content">
-        {renderPage()}
+      <main className="main">
+        {content()}
       </main>
 
-      <nav className="bottom-navigation">
-        {navItems.map(({ label, icon: Icon }) => (
-          <button
-            key={label}
-            className={`bottom-item ${tab === label || (label === "Serviços" && ["Pix", "Crédito", "Contratos", "Extrato"].includes(tab)) ? "active" : ""} ${label === "Serviços" ? "central-item" : ""}`}
-            onClick={() => {
-              if (label === "Serviços") {
-                setTab("Crédito");
-              } else {
-                setTab(label);
-              }
-            }}
-          >
-            <span className="bottom-icon"><Icon /></span>
-            <span>{label}</span>
-          </button>
-        ))}
+      <nav className="bottom-nav">
+        <button className={page === "Início" ? "selected" : ""} onClick={() => setPage("Início")}>
+          <Home /><span>Início</span>
+        </button>
+        <button className={page === "Pix" ? "selected" : ""} onClick={() => setPage("Pix")}>
+          <ArrowLeftRight /><span>Pix</span>
+        </button>
+        <button className={page === "Créditos" ? "selected" : ""} onClick={() => setPage("Créditos")}>
+          <HandCoins /><span>Créditos</span>
+        </button>
+        <button className={page === "Parcelas" ? "selected" : ""} onClick={() => setPage("Parcelas")}>
+          <CalendarDays /><span>Parcelas</span>
+        </button>
       </nav>
 
-      {notice && <div className="toast"><Check /> {notice}</div>}
-
       {modal && (
-        <div className="modal-overlay" onClick={closeModal}>
-          <div className="modal-box" onClick={(event) => event.stopPropagation()}>
-            <div className="modal-top">
-              <div className="cred-logo modal-logo">
-                <span className="logo-symbol">C+</span>
-                <span>cred<span>+</span></span>
-              </div>
-              <button onClick={closeModal}><X /></button>
-            </div>
-
-            {modal === "pix" && (
-              <>
-                <span className="section-kicker">PIX DEMONSTRATIVO</span>
-                <h2>Simular transferência</h2>
-                <form onSubmit={submitPix}>
-                  <label>Chave Pix fictícia</label>
-                  <input value={pixKey} onChange={(e) => setPixKey(e.target.value)} placeholder="Digite uma chave de exemplo" required />
-                  <label>Valor da simulação</label>
-                  <input value={pixValue} onChange={(e) => setPixValue(e.target.value)} placeholder="R$ 0,00" required />
-                  <div className="warning-box">Nenhum dinheiro será enviado. Esta função é apenas uma simulação.</div>
-                  <button className="primary-button" type="submit">Continuar simulação</button>
-                </form>
-              </>
-            )}
-
-            {modal === "proposal" && (
-              <>
-                <span className="section-kicker">PROPOSTA DEMONSTRATIVA</span>
-                <h2>Simulação de crédito</h2>
-                <div className="proposal-info-box">
-                  <span>Valor ilustrativo</span><strong>R$ 2.000,00</strong>
-                  <span>Prazo ilustrativo</span><strong>12 meses</strong>
-                  <span>Status</span><strong>Não contratável</strong>
-                </div>
-                <div className="warning-box">Esta não é uma oferta real e não existe contratação disponível.</div>
-                <button className="primary-button" onClick={closeModal}>Entendi</button>
-              </>
-            )}
-
-            {modal === "card" && (
-              <>
-                <span className="section-kicker">CRED+ CARD</span>
-                <h2>Cartão em breve</h2>
-                <p>Estamos preparando esta área para uma próxima etapa do projeto.</p>
-                <button className="primary-button" onClick={closeModal}>Entendi</button>
-              </>
-            )}
-
-            {modal === "settings" && (
-              <>
-                <span className="section-kicker">CONFIGURAÇÕES</span>
-                <h2>Preferências da conta</h2>
-                <p>As configurações de segurança e conta serão adicionadas nas próximas etapas.</p>
-                <button className="primary-button" onClick={closeModal}>Fechar</button>
-              </>
-            )}
+        <div className="modal-backdrop" onClick={() => setModal("")}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <button className="close-modal" onClick={() => setModal("")}><X /></button>
+            <h2>{modal}</h2>
+            <p>Esta funcionalidade será desenvolvida nas próximas etapas do Cred+.</p>
+            <p className="modal-warning">Demonstração: nenhuma operação financeira real é realizada.</p>
+            <button className="primary-button" onClick={() => setModal("")}>Entendi</button>
           </div>
         </div>
       )}
 
-      <footer className="footer-note">
-        Cred+ • Protótipo demonstrativo • Não é uma instituição financeira.
-      </footer>
+      <footer>Cred+ • Protótipo demonstrativo</footer>
     </div>
   );
 }
