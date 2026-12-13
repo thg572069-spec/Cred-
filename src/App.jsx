@@ -1,11 +1,13 @@
 
 import { useState } from "react";
 import {
-  Home, ArrowLeftRight, HandCoins, FileText,
-  CalendarDays, Bell, Eye, EyeOff, ChevronRight,
-  ShieldCheck, Wallet, UserRound, X, ArrowDownLeft,
-  ArrowUpRight, Clock3, QrCode, KeyRound,
-  AlertCircle, Send, Plus, Search, LockKeyhole
+  Home, ArrowLeftRight, HandCoins, FileText, CalendarDays,
+  Bell, Eye, EyeOff, ChevronRight, ShieldCheck, Wallet,
+  UserRound, X, ArrowDownLeft, ArrowUpRight, Clock3,
+  QrCode, KeyRound, AlertCircle, Send, Plus, Search,
+  LockKeyhole, CheckCircle2, AlertTriangle, CircleHelp,
+  MapPin, Mail, Phone, CreditCard, CalendarCheck,
+  ReceiptText, Headphones, Banknote, Handshake
 } from "lucide-react";
 import "./styles.css";
 
@@ -16,6 +18,8 @@ export default function App() {
   const [pixSection, setPixSection] = useState("");
   const [pixMessage, setPixMessage] = useState("");
   const [proposalSent, setProposalSent] = useState(false);
+  const [installmentSection, setInstallmentSection] = useState("");
+  const [installmentMessage, setInstallmentMessage] = useState("");
 
   const services = [
     { name: "Pix", description: "Transferir e receber", icon: ArrowLeftRight },
@@ -37,6 +41,8 @@ export default function App() {
     setPage(name);
     setPixSection("");
     setPixMessage("");
+    setInstallmentSection("");
+    setInstallmentMessage("");
   }
 
   function renderPix() {
@@ -79,7 +85,7 @@ export default function App() {
       );
     }
 
-    const sectionTitles = {
+    const titles = {
       transferir: "Transferir via Pix",
       receber: "Receber via Pix",
       chaves: "Minhas chaves",
@@ -94,13 +100,8 @@ export default function App() {
 
         <div className="pix-detail-heading">
           <span className="eyebrow">ÁREA PIX</span>
-          <h2>{sectionTitles[pixSection]}</h2>
-          <p>
-            {pixSection === "transferir" && "Preencha os dados para simular uma transferência."}
-            {pixSection === "receber" && "Consulte as opções para simular o recebimento."}
-            {pixSection === "chaves" && "Gerencie suas chaves Pix nesta área."}
-            {pixSection === "contestacoes" && "Acompanhe ou registre uma contestação."}
-          </p>
+          <h2>{titles[pixSection]}</h2>
+          <p>Consulte as opções disponíveis nesta área.</p>
         </div>
 
         {pixSection === "transferir" && (
@@ -116,27 +117,20 @@ export default function App() {
               <option>E-mail</option>
               <option>Chave aleatória</option>
             </select>
-
             <label>Chave Pix do destinatário</label>
             <input required placeholder="Digite a chave Pix" />
-
             <label>Valor da transferência</label>
             <div className="pix-value-input">
               <span>R$</span>
               <input required type="number" min="0.01" step="0.01" placeholder="0,00" />
             </div>
-
             <label>Descrição (opcional)</label>
             <input placeholder="Ex.: pagamento" />
-
             <div className="pix-form-notice">
               <ShieldCheck />
               <span>Você poderá conferir os dados antes de uma futura confirmação.</span>
             </div>
-
-            <button className="pix-primary-button" type="submit">
-              Continuar <ChevronRight />
-            </button>
+            <button className="pix-primary-button" type="submit">Continuar <ChevronRight /></button>
           </form>
         )}
 
@@ -222,14 +216,10 @@ export default function App() {
             </div>
             <HandCoins />
           </div>
-
           <div className="credits-empty">
             <div className="credits-empty-icon"><FileText /></div>
             <strong>Nenhuma proposta disponível</strong>
-            <p>
-              No momento, não há propostas de crédito disponíveis
-              para consulta. Você pode solicitar uma análise.
-            </p>
+            <p>No momento, não há propostas de crédito disponíveis para consulta. Você pode solicitar uma análise.</p>
           </div>
         </div>
 
@@ -237,16 +227,8 @@ export default function App() {
           <div className="request-credit-icon"><HandCoins /></div>
           <span className="eyebrow">QUER SOLICITAR CRÉDITO?</span>
           <h3>Vamos analisar sua solicitação.</h3>
-          <p>
-            Envie uma solicitação para que nossa equipe possa
-            avaliar as possibilidades disponíveis.
-          </p>
-
-          <button
-            className="request-credit-button"
-            onClick={() => setProposalSent(true)}
-            disabled={proposalSent}
-          >
+          <p>Envie uma solicitação para que nossa equipe possa avaliar as possibilidades disponíveis.</p>
+          <button className="request-credit-button" onClick={() => setProposalSent(true)} disabled={proposalSent}>
             {proposalSent ? "Solicitação enviada" : "Solicitar proposta"}
             {proposalSent ? <ShieldCheck /> : <ChevronRight />}
           </button>
@@ -257,10 +239,7 @@ export default function App() {
             <div className="proposal-success-icon"><ShieldCheck /></div>
             <div>
               <strong>Solicitação enviada com sucesso!</strong>
-              <p>
-                Recebemos sua solicitação e ela será analisada pela
-                nossa equipe. Aguarde nosso retorno em até 2 horas.
-              </p>
+              <p>Recebemos sua solicitação e ela será analisada pela nossa equipe. Aguarde nosso retorno em até 2 horas.</p>
               <small>Esta é uma confirmação demonstrativa.</small>
             </div>
           </div>
@@ -282,9 +261,205 @@ export default function App() {
     );
   }
 
+  function renderInstallments() {
+    if (installmentSection) {
+      const details = {
+        negociacao: {
+          title: "Negociação",
+          description: "Consulte as possibilidades para negociar parcelas em aberto."
+        },
+        adiantamento: {
+          title: "Adiantamento",
+          description: "Consulte as condições para antecipar o pagamento de parcelas."
+        }
+      };
+
+      const selected = details[installmentSection];
+
+      return (
+        <section className="installments-page">
+          <button className="back-button" onClick={() => {
+            setInstallmentSection("");
+            setInstallmentMessage("");
+          }}>
+            <ChevronRight /> Voltar para parcelas
+          </button>
+
+          <div className="installment-detail-heading">
+            <div className="page-icon">
+              {installmentSection === "negociacao" ? <Handshake /> : <CalendarCheck />}
+            </div>
+            <span className="eyebrow">ÁREA DE PARCELAS</span>
+            <h2>{selected.title}</h2>
+            <p>{selected.description}</p>
+          </div>
+
+          <div className="installment-detail-card">
+            <div className="pix-large-icon">
+              {installmentSection === "negociacao" ? <Handshake /> : <CalendarCheck />}
+            </div>
+            <h3>
+              {installmentSection === "negociacao"
+                ? "Vamos encontrar uma solução."
+                : "Antecipe suas parcelas."}
+            </h3>
+            <p>
+              {installmentSection === "negociacao"
+                ? "Quando houver parcelas registradas, você poderá consultar as opções de negociação disponíveis."
+                : "Quando houver um contrato ativo, você poderá consultar as parcelas disponíveis para antecipação."}
+            </p>
+            <button className="pix-primary-button" onClick={() => setInstallmentMessage(
+              installmentSection === "negociacao"
+                ? "A consulta de negociação estará disponível quando houver dados reais de contrato."
+                : "A opção de adiantamento estará disponível quando houver parcelas registradas."
+            )}>
+              {installmentSection === "negociacao" ? "Consultar negociação" : "Consultar adiantamento"}
+              <ChevronRight />
+            </button>
+          </div>
+
+          {installmentMessage && (
+            <div className="pix-feedback">
+              <ShieldCheck />
+              <p>{installmentMessage}</p>
+              <button onClick={() => setInstallmentMessage("")}>Fechar</button>
+            </div>
+          )}
+
+          <div className="pix-demo-warning">
+            <LockKeyhole />
+            <span>Ambiente demonstrativo. Nenhuma alteração ou pagamento real será realizado.</span>
+          </div>
+        </section>
+      );
+    }
+
+    return (
+      <section className="installments-page">
+        <div className="installments-heading">
+          <div className="page-icon"><CalendarDays /></div>
+          <span className="eyebrow">ACOMPANHAMENTO FINANCEIRO</span>
+          <h2>Minhas parcelas</h2>
+          <p>Acompanhe seu empréstimo e a situação dos pagamentos.</p>
+        </div>
+
+        <div className="loan-summary-card">
+          <span className="eyebrow">VALOR EMPRESTADO</span>
+          <h3>R$ 0,00</h3>
+          <span className="loan-demo-label">Nenhum empréstimo registrado</span>
+          <div className="loan-summary-footer">
+            <span>Contrato demonstrativo</span>
+            <Wallet />
+          </div>
+        </div>
+
+        <div className="installment-stats">
+          <div className="installment-stat">
+            <span className="stat-icon blue"><CalendarDays /></span>
+            <strong>0</strong>
+            <small>Total de parcelas</small>
+          </div>
+          <div className="installment-stat">
+            <span className="stat-icon green"><CheckCircle2 /></span>
+            <strong>0</strong>
+            <small>Parcelas pagas</small>
+          </div>
+          <div className="installment-stat">
+            <span className="stat-icon red"><AlertTriangle /></span>
+            <strong>0</strong>
+            <small>Parcelas atrasadas</small>
+          </div>
+        </div>
+
+        <div className="installment-progress-card">
+          <div className="installment-progress-heading">
+            <strong>Progresso do pagamento</strong>
+            <span>0%</span>
+          </div>
+          <div className="installment-progress-track">
+            <div className="installment-progress-fill" />
+          </div>
+          <p>As informações de pagamento aparecerão quando houver um contrato ativo.</p>
+        </div>
+
+        <div className="installment-actions">
+          <button onClick={() => setInstallmentSection("negociacao")}>
+            <span className="installment-action-icon"><Handshake /></span>
+            <span>
+              <strong>Negociação</strong>
+              <small>Consulte opções para negociar parcelas.</small>
+            </span>
+            <ChevronRight />
+          </button>
+
+          <button onClick={() => setInstallmentSection("adiantamento")}>
+            <span className="installment-action-icon"><CalendarCheck /></span>
+            <span>
+              <strong>Adiantamento</strong>
+              <small>Consulte opções para antecipar pagamentos.</small>
+            </span>
+            <ChevronRight />
+          </button>
+        </div>
+
+        <div className="pix-demo-warning">
+          <LockKeyhole />
+          <span>Ambiente demonstrativo. Os valores e indicadores serão preenchidos com dados reais após a integração.</span>
+        </div>
+      </section>
+    );
+  }
+
+  function renderProfile() {
+    return (
+      <div className="profile-modal-content">
+        <div className="profile-avatar"><UserRound /></div>
+        <span className="eyebrow">ÁREA DO CLIENTE</span>
+        <h2>Minha conta</h2>
+        <p className="profile-subtitle">Consulte suas informações cadastradas.</p>
+
+        <div className="profile-fields">
+          <div className="profile-field">
+            <span><UserRound /> Nome completo</span>
+            <strong>Cliente Cred+</strong>
+          </div>
+          <div className="profile-field">
+            <span><CreditCard /> CPF</span>
+            <strong>•••.•••.•••-••</strong>
+          </div>
+          <div className="profile-field">
+            <span><Mail /> E-mail</span>
+            <strong>Não informado</strong>
+          </div>
+          <div className="profile-field">
+            <span><LockKeyhole /> Senha</span>
+            <strong>••••••••••</strong>
+          </div>
+          <div className="profile-field">
+            <span><MapPin /> Endereço</span>
+            <strong>Não informado</strong>
+          </div>
+          <div className="profile-field">
+            <span><Phone /> Telefone</span>
+            <strong>Não informado</strong>
+          </div>
+        </div>
+
+        <button className="profile-help-button" onClick={() => setModal("Ajuda")}>
+          <Headphones /> Precisa de ajuda?
+        </button>
+
+        <p className="profile-demo-note">
+          Informações ilustrativas. Os dados reais serão exibidos após a implementação do cadastro seguro.
+        </p>
+      </div>
+    );
+  }
+
   function content() {
     if (page === "Pix") return renderPix();
     if (page === "Créditos") return renderCredits();
+    if (page === "Parcelas") return renderInstallments();
 
     if (page === "Início") {
       return (
@@ -327,9 +502,7 @@ export default function App() {
               <span className="eyebrow">SOLUÇÕES CRED+</span>
               <h2>Crédito para seus planos.</h2>
               <p>Consulte as propostas disponíveis.</p>
-              <button onClick={() => openPage("Créditos")}>
-                Ver créditos <ChevronRight />
-              </button>
+              <button onClick={() => openPage("Créditos")}>Ver créditos <ChevronRight /></button>
             </div>
             <div className="banner-icon"><HandCoins /></div>
           </section>
@@ -340,20 +513,15 @@ export default function App() {
                 <span className="eyebrow">MOVIMENTAÇÕES</span>
                 <h2>Extrato</h2>
               </div>
-              <button onClick={() => openPage("Extrato")}>
-                Ver tudo <ChevronRight />
-              </button>
+              <button onClick={() => openPage("Extrato")}>Ver tudo <ChevronRight /></button>
             </div>
-
-            {transactions.length === 0 ? (
-              <div className="statement-empty">
-                <Clock3 />
-                <div>
-                  <strong>Nenhuma movimentação</strong>
-                  <p>Suas movimentações aparecerão aqui.</p>
-                </div>
+            <div className="statement-empty">
+              <Clock3 />
+              <div>
+                <strong>Nenhuma movimentação</strong>
+                <p>Suas movimentações aparecerão aqui.</p>
               </div>
-            ) : null}
+            </div>
           </section>
 
           <section className="security-note">
@@ -369,13 +537,11 @@ export default function App() {
 
     const descriptions = {
       Contratos: "Consulte seus documentos e contratos.",
-      Parcelas: "Acompanhe vencimentos e pagamentos.",
       Extrato: "Acompanhe todas as movimentações da sua conta."
     };
 
     const icons = {
       Contratos: FileText,
-      Parcelas: CalendarDays,
       Extrato: Clock3
     };
 
@@ -390,30 +556,11 @@ export default function App() {
         <span className="eyebrow">ÁREA DO CLIENTE</span>
         <h2>{page}</h2>
         <p>{descriptions[page]}</p>
-
-        {page === "Contratos" && (
-          <div className="empty-state">
-            <FileText />
-            <h3>Nenhum contrato disponível</h3>
-            <p>Seus contratos poderão ser consultados nesta área.</p>
-          </div>
-        )}
-
-        {page === "Parcelas" && (
-          <div className="empty-state">
-            <CalendarDays />
-            <h3>Pagamentos de parcelas</h3>
-            <p>Seus vencimentos e pagamentos aparecerão aqui.</p>
-          </div>
-        )}
-
-        {page === "Extrato" && (
-          <div className="empty-state">
-            <Clock3 />
-            <h3>Seu extrato</h3>
-            <p>Nenhuma movimentação registrada até o momento.</p>
-          </div>
-        )}
+        <div className="empty-state">
+          <Icon />
+          <h3>{page === "Contratos" ? "Nenhum contrato disponível" : "Nenhuma movimentação"}</h3>
+          <p>As informações aparecerão aqui quando estiverem disponíveis.</p>
+        </div>
       </section>
     );
   }
@@ -429,12 +576,8 @@ export default function App() {
         <div className="header-top">
           <div className="logo">cred<span>+</span></div>
           <div className="header-actions">
-            <button className="notification" onClick={() => setModal("Notificações")}>
-              <Bell />
-            </button>
-            <button className="profile-button" onClick={() => setModal("Meu perfil")}>
-              <UserRound />
-            </button>
+            <button className="notification" onClick={() => setModal("Notificações")}><Bell /></button>
+            <button className="profile-button" onClick={() => setModal("Meu perfil")}><UserRound /></button>
           </div>
         </div>
 
@@ -447,9 +590,7 @@ export default function App() {
         )}
       </header>
 
-      <main className="main">
-        {content()}
-      </main>
+      <main className="main">{content()}</main>
 
       <nav className="bottom-nav">
         <button className={page === "Início" ? "selected" : ""} onClick={() => openPage("Início")}>
@@ -470,16 +611,25 @@ export default function App() {
         <div className="modal-backdrop" onClick={() => setModal("")}>
           <div className="modal" onClick={event => event.stopPropagation()}>
             <button className="close-modal" onClick={() => setModal("")}><X /></button>
-            <h2>{modal}</h2>
-            <p>
-              {modal === "Meu perfil"
-                ? "Aqui ficará a área de informações e configurações do cliente."
-                : "Esta funcionalidade será desenvolvida nas próximas etapas do Cred+."}
-            </p>
-            <p className="modal-warning">
-              Demonstração: nenhuma operação financeira real é realizada.
-            </p>
-            <button className="primary-button" onClick={() => setModal("")}>Entendi</button>
+            {modal === "Meu perfil" ? (
+              renderProfile()
+            ) : (
+              <>
+                <div className="modal-help-icon">
+                  {modal === "Ajuda" ? <Headphones /> : <Bell />}
+                </div>
+                <h2>{modal}</h2>
+                <p>
+                  {modal === "Ajuda"
+                    ? "Nossa área de atendimento será disponibilizada aqui. Você poderá tirar dúvidas sobre sua conta, créditos, parcelas e Pix."
+                    : "Você ainda não possui notificações."}
+                </p>
+                <p className="modal-warning">
+                  Ambiente demonstrativo: nenhum atendimento ou operação real está sendo realizado.
+                </p>
+                <button className="primary-button" onClick={() => setModal("")}>Entendi</button>
+              </>
+            )}
           </div>
         </div>
       )}
