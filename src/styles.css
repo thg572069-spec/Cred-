@@ -765,3 +765,388 @@ footer {
     height: 52px;
   }
 }
+
+/* TELA PIX */
+
+.pix-page,
+.pix-detail {
+  padding: 20px 0 25px;
+}
+
+.pix-page-heading .page-icon {
+  margin-top: 5px;
+}
+
+.pix-page-heading h2,
+.pix-detail-heading h2 {
+  margin: 8px 0 5px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+  color: var(--navy);
+}
+
+.pix-page-heading p,
+.pix-detail-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pix-options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 25px;
+}
+
+.pix-option-card {
+  width: 100%;
+  min-height: 83px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: #FFFFFF;
+  color: var(--navy);
+  text-align: left;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.pix-option-card:active {
+  transform: scale(.985);
+}
+
+.pix-option-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #FFF2E5;
+  color: var(--orange);
+}
+
+.pix-option-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.pix-option-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pix-option-text strong {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pix-option-text small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.pix-option-arrow {
+  width: 18px;
+  color: #AAB4BF;
+}
+
+.pix-security {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 23px;
+  padding: 15px;
+  border: 1px solid #E4EEE8;
+  border-radius: 14px;
+  background: #F7FBF8;
+}
+
+.pix-security > svg {
+  width: 23px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.pix-security strong {
+  font-size: 11px;
+}
+
+.pix-security p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.pix-demo-warning {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 11px;
+  background: #FFF4E9;
+  color: #92551C;
+  font-size: 9px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.pix-demo-warning svg {
+  width: 17px;
+  flex-shrink: 0;
+}
+
+.pix-detail {
+  padding-top: 10px;
+}
+
+.pix-detail-heading {
+  margin-top: 27px;
+  margin-bottom: 23px;
+}
+
+.pix-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.pix-form label {
+  margin-top: 9px;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.pix-form input,
+.pix-form select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid #DDE4EB;
+  border-radius: 11px;
+  outline: none;
+  background: #FFFFFF;
+  color: var(--navy);
+  font: inherit;
+  font-size: 12px;
+}
+
+.pix-form input:focus,
+.pix-form select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(25,118,210,.08);
+}
+
+.pix-form input::placeholder {
+  color: #AAB4BF;
+}
+
+.pix-value-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding-left: 13px;
+  border: 1px solid #DDE4EB;
+  border-radius: 11px;
+  background: #FFFFFF;
+}
+
+.pix-value-input span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pix-value-input input {
+  min-height: 44px;
+  padding-left: 0;
+  border: 0;
+  box-shadow: none !important;
+}
+
+.pix-form-notice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 11px;
+  background: #F1F6FB;
+  color: #526A82;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.pix-form-notice svg {
+  width: 18px;
+  flex-shrink: 0;
+  color: var(--blue);
+}
+
+.pix-primary-button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 17px;
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pix-primary-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pix-information-card {
+  padding: 21px 17px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.pix-large-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  background: #FFF2E5;
+  color: var(--orange);
+}
+
+.pix-large-icon svg {
+  width: 29px;
+  height: 29px;
+}
+
+.pix-information-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.pix-information-card > p {
+  max-width: 270px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.pix-qr-placeholder {
+  width: 190px;
+  height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 23px auto 8px;
+  border: 1px dashed #C9D4DF;
+  border-radius: 14px;
+  background: #F8FAFC;
+  color: #8292A3;
+}
+
+.pix-qr-placeholder svg {
+  width: 55px;
+  height: 55px;
+}
+
+.pix-qr-placeholder span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.pix-qr-placeholder small {
+  font-size: 9px;
+}
+
+.pix-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 23px 15px;
+  border: 1px dashed #DCE3EA;
+  border-radius: 13px;
+  background: #FAFBFC;
+}
+
+.pix-empty-state > svg {
+  width: 27px;
+  height: 27px;
+  color: var(--blue);
+}
+
+.pix-empty-state strong {
+  font-size: 11px;
+}
+
+.pix-empty-state span {
+  max-width: 230px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.pix-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 17px;
+  padding: 13px;
+  border: 1px solid #DCEBDD;
+  border-radius: 12px;
+  background: #F3FAF4;
+}
+
+.pix-feedback > svg {
+  width: 19px;
+  flex-shrink: 0;
+  color: var(--green);
+}
+
+.pix-feedback p {
+  flex: 1;
+  margin: 0;
+  color: #42634B;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.pix-feedback button {
+  margin-left: 28px;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+}
+
