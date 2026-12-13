@@ -3,7 +3,8 @@ import { useState } from "react";
 import {
   Home, ArrowLeftRight, HandCoins, FileText,
   CalendarDays, Bell, Eye, EyeOff, ChevronRight,
-  ShieldCheck, Wallet, X
+  ShieldCheck, Wallet, UserRound, X, ArrowDownLeft,
+  ArrowUpRight, Clock3
 } from "lucide-react";
 import "./styles.css";
 
@@ -19,9 +20,7 @@ export default function App() {
     { name: "Parcelas", description: "Consultar pagamentos", icon: CalendarDays }
   ];
 
-  function openService(name) {
-    setPage(name);
-  }
+  const transactions = [];
 
   function content() {
     if (page === "Início") {
@@ -45,15 +44,13 @@ export default function App() {
 
           <section className="quick-section">
             <div className="section-heading">
-              <div>
-                <span className="eyebrow">ÁREA FINANCEIRA</span>
-                <h2>O que deseja fazer?</h2>
-              </div>
+              <span className="eyebrow">ÁREA FINANCEIRA</span>
+              <h2>O que deseja fazer?</h2>
             </div>
 
             <div className="service-grid">
               {services.map(({ name, description, icon: Icon }) => (
-                <button className="service-card" key={name} onClick={() => openService(name)}>
+                <button className="service-card" key={name} onClick={() => setPage(name)}>
                   <span className="service-icon"><Icon /></span>
                   <strong>{name}</strong>
                   <small>{description}</small>
@@ -67,12 +64,49 @@ export default function App() {
             <div>
               <span className="eyebrow">SOLUÇÕES CRED+</span>
               <h2>Crédito para seus planos.</h2>
-              <p>Consulte as propostas disponíveis no ambiente demonstrativo.</p>
-              <button onClick={() => openService("Créditos")}>
+              <p>Consulte as propostas disponíveis.</p>
+              <button onClick={() => setPage("Créditos")}>
                 Ver créditos <ChevronRight />
               </button>
             </div>
             <div className="banner-icon"><HandCoins /></div>
+          </section>
+
+          <section className="statement-section">
+            <div className="statement-heading">
+              <div>
+                <span className="eyebrow">MOVIMENTAÇÕES</span>
+                <h2>Extrato</h2>
+              </div>
+              <button onClick={() => setPage("Extrato")}>
+                Ver tudo <ChevronRight />
+              </button>
+            </div>
+
+            {transactions.length === 0 ? (
+              <div className="statement-empty">
+                <Clock3 />
+                <div>
+                  <strong>Nenhuma movimentação</strong>
+                  <p>Suas movimentações aparecerão aqui.</p>
+                </div>
+              </div>
+            ) : (
+              transactions.map((item, index) => (
+                <div className="transaction-row" key={index}>
+                  <span className="transaction-icon">
+                    {item.type === "entrada" ? <ArrowDownLeft /> : <ArrowUpRight />}
+                  </span>
+                  <div className="transaction-info">
+                    <strong>{item.description}</strong>
+                    <small>{item.date}</small>
+                  </div>
+                  <strong className={item.type === "entrada" ? "positive" : "negative"}>
+                    {item.type === "entrada" ? "+" : "-"} R$ {item.value}
+                  </strong>
+                </div>
+              ))
+            )}
           </section>
 
           <section className="security-note">
@@ -90,14 +124,16 @@ export default function App() {
       Pix: "Área de transferências e recebimentos.",
       Créditos: "Consulte propostas e simulações de crédito.",
       Contratos: "Consulte seus documentos e contratos.",
-      Parcelas: "Acompanhe vencimentos e pagamentos de parcelas."
+      Parcelas: "Acompanhe vencimentos e pagamentos.",
+      Extrato: "Acompanhe todas as movimentações da sua conta."
     };
 
     const icons = {
       Pix: ArrowLeftRight,
       Créditos: HandCoins,
       Contratos: FileText,
-      Parcelas: CalendarDays
+      Parcelas: CalendarDays,
+      Extrato: Clock3
     };
 
     const Icon = icons[page] || Wallet;
@@ -147,6 +183,14 @@ export default function App() {
             <p>Seus vencimentos e pagamentos aparecerão aqui.</p>
           </div>
         )}
+
+        {page === "Extrato" && (
+          <div className="empty-state">
+            <Clock3 />
+            <h3>Seu extrato</h3>
+            <p>Nenhuma movimentação registrada até o momento.</p>
+          </div>
+        )}
       </section>
     );
   }
@@ -161,14 +205,19 @@ export default function App() {
       <header className="header">
         <div className="header-top">
           <div className="logo">cred<span>+</span></div>
-          <button className="notification" onClick={() => setModal("Notificações")}>
-            <Bell />
-          </button>
+          <div className="header-actions">
+            <button className="notification" onClick={() => setModal("Notificações")}>
+              <Bell />
+            </button>
+            <button className="profile-button" onClick={() => setModal("Meu perfil")}>
+              <UserRound />
+            </button>
+          </div>
         </div>
 
         <div className="welcome">
           <span>Bem-vindo ao Cred+</span>
-          <h1>Olá! Como podemos ajudar?</h1>
+          <h1>Olá, cliente!</h1>
           <p>Sua vida financeira em um só lugar.</p>
         </div>
       </header>
@@ -197,8 +246,14 @@ export default function App() {
           <div className="modal" onClick={e => e.stopPropagation()}>
             <button className="close-modal" onClick={() => setModal("")}><X /></button>
             <h2>{modal}</h2>
-            <p>Esta funcionalidade será desenvolvida nas próximas etapas do Cred+.</p>
-            <p className="modal-warning">Demonstração: nenhuma operação financeira real é realizada.</p>
+            <p>
+              {modal === "Meu perfil"
+                ? "Aqui ficará a área de informações e configurações do cliente."
+                : "Esta funcionalidade será desenvolvida nas próximas etapas do Cred+."}
+            </p>
+            <p className="modal-warning">
+              Demonstração: nenhuma operação financeira real é realizada.
+            </p>
             <button className="primary-button" onClick={() => setModal("")}>Entendi</button>
           </div>
         </div>
