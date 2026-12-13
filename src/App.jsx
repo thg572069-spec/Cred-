@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Home, ArrowLeftRight, HandCoins, FileText, CalendarDays,
   Bell, Eye, EyeOff, ChevronRight, ShieldCheck, Wallet,
@@ -9,9 +9,16 @@ import {
   MapPin, Mail, Phone, CreditCard, CalendarCheck,
   ReceiptText, Headphones, Banknote, Handshake
 } from "lucide-react";
+import splashImage from "../IMG_1311.jpeg";
 import "./styles.css";
 
 export default function App() {
+  const [screen, setScreen] = useState("splash");
+  const [loginCpf, setLoginCpf] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loginMessage, setLoginMessage] = useState("");
+
   const [page, setPage] = useState("Início");
   const [showBalance, setShowBalance] = useState(true);
   const [modal, setModal] = useState("");
@@ -20,6 +27,131 @@ export default function App() {
   const [proposalSent, setProposalSent] = useState(false);
   const [installmentSection, setInstallmentSection] = useState("");
   const [installmentMessage, setInstallmentMessage] = useState("");
+
+  useEffect(() => {
+    if (screen !== "splash") return;
+    const timer = setTimeout(() => setScreen("login"), 2500);
+    return () => clearTimeout(timer);
+  }, [screen]);
+
+  function handleLogin(event) {
+    event.preventDefault();
+
+    if (!loginCpf.trim() || !loginPassword.trim()) {
+      setLoginMessage("Preencha seu CPF e sua senha para continuar.");
+      return;
+    }
+
+    setLoginMessage("");
+    setScreen("app");
+  }
+
+  if (screen === "splash") {
+    return (
+      <div
+        className="cred-splash"
+        style={{
+          backgroundImage: `linear-gradient(180deg, rgba(7,20,37,.08), rgba(7,20,37,.88)), url(${splashImage})`
+        }}
+      >
+        <div className="splash-content">
+          <div className="splash-logo">cred<span>+</span></div>
+          <p>Seu dinheiro. Suas escolhas. Seu Cred+.</p>
+          <div className="splash-loader"><span /></div>
+        </div>
+        <small className="splash-version">CRED+ • SERVIÇOS FINANCEIROS</small>
+      </div>
+    );
+  }
+
+  if (screen === "login") {
+    return (
+      <div className="login-screen">
+        <div className="login-glow" />
+        <div className="login-content">
+          <div className="login-brand">
+            <div className="logo">cred<span>+</span></div>
+            <span>SEJA BEM-VINDO</span>
+          </div>
+
+          <div className="login-heading">
+            <span className="eyebrow">SUA CONTA CRED+</span>
+            <h1>Que bom ter você aqui.</h1>
+            <p>Entre na sua conta para acessar seus serviços financeiros.</p>
+          </div>
+
+          <form className="login-card" onSubmit={handleLogin}>
+            <div className="login-card-heading">
+              <h2>Acessar minha conta</h2>
+              <p>Informe seus dados de acesso.</p>
+            </div>
+
+            <label htmlFor="login-cpf">CPF</label>
+            <div className="login-input-wrap">
+              <CreditCard />
+              <input
+                id="login-cpf"
+                type="text"
+                inputMode="numeric"
+                placeholder="Digite seu CPF"
+                value={loginCpf}
+                onChange={event => setLoginCpf(event.target.value)}
+              />
+            </div>
+
+            <label htmlFor="login-password">Senha</label>
+            <div className="login-input-wrap">
+              <LockKeyhole />
+              <input
+                id="login-password"
+                type={showPassword ? "text" : "password"}
+                placeholder="Digite sua senha"
+                value={loginPassword}
+                onChange={event => setLoginPassword(event.target.value)}
+              />
+              <button
+                type="button"
+                className="login-eye"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+              >
+                {showPassword ? <EyeOff /> : <Eye />}
+              </button>
+            </div>
+
+            <button
+              type="button"
+              className="login-forgot"
+              onClick={() => setLoginMessage("A recuperação de senha será disponibilizada em uma próxima versão.")}
+            >
+              Esqueci minha senha
+            </button>
+
+            {loginMessage && (
+              <div className="login-message">
+                <AlertCircle />
+                <span>{loginMessage}</span>
+              </div>
+            )}
+
+            <button type="submit" className="login-submit">
+              Entrar na minha conta <ChevronRight />
+            </button>
+
+            <div className="login-security">
+              <ShieldCheck />
+              <span>Seus dados devem ser protegidos por uma conexão segura.</span>
+            </div>
+          </form>
+
+          <div className="login-footer">
+            <p>Precisa de ajuda? <strong>Fale com o Cred+</strong></p>
+            <small>Cred+ • Protótipo demonstrativo</small>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const services = [
     { name: "Pix", description: "Transferir e receber", icon: ArrowLeftRight },
@@ -55,7 +187,6 @@ export default function App() {
             <h2>Pix</h2>
             <p>Escolha o que deseja fazer.</p>
           </div>
-
           <div className="pix-options">
             {pixOptions.map(({ name, description, icon: Icon, section }) => (
               <button className="pix-option-card" key={section} onClick={() => setPixSection(section)}>
@@ -68,7 +199,6 @@ export default function App() {
               </button>
             ))}
           </div>
-
           <div className="pix-security">
             <ShieldCheck />
             <div>
@@ -76,7 +206,6 @@ export default function App() {
               <p>Confira sempre os dados antes de confirmar qualquer operação.</p>
             </div>
           </div>
-
           <div className="pix-demo-warning">
             <LockKeyhole />
             <span>Ambiente demonstrativo. Nenhuma operação Pix real é realizada.</span>
@@ -97,7 +226,6 @@ export default function App() {
         <button className="back-button" onClick={() => setPixSection("")}>
           <ChevronRight /> Voltar para Pix
         </button>
-
         <div className="pix-detail-heading">
           <span className="eyebrow">ÁREA PIX</span>
           <h2>{titles[pixSection]}</h2>
@@ -189,7 +317,6 @@ export default function App() {
             <button onClick={() => setPixMessage("")}>Fechar</button>
           </div>
         )}
-
         <div className="pix-demo-warning">
           <LockKeyhole />
           <span>Protótipo demonstrativo. Nenhuma operação financeira real é realizada.</span>
@@ -207,7 +334,6 @@ export default function App() {
           <h2>Créditos</h2>
           <p>Consulte suas propostas e acompanhe suas solicitações.</p>
         </div>
-
         <div className="credits-available">
           <div className="credits-card-heading">
             <div>
@@ -222,7 +348,6 @@ export default function App() {
             <p>No momento, não há propostas de crédito disponíveis para consulta. Você pode solicitar uma análise.</p>
           </div>
         </div>
-
         <div className="request-credit-card">
           <div className="request-credit-icon"><HandCoins /></div>
           <span className="eyebrow">QUER SOLICITAR CRÉDITO?</span>
@@ -233,18 +358,16 @@ export default function App() {
             {proposalSent ? <ShieldCheck /> : <ChevronRight />}
           </button>
         </div>
-
         {proposalSent && (
           <div className="proposal-success">
             <div className="proposal-success-icon"><ShieldCheck /></div>
             <div>
               <strong>Solicitação enviada com sucesso!</strong>
-              <p>Recebemos sua solicitação e ela será analisada pela nossa equipe. Aguarde nosso retorno em até 2 horas.</p>
-              <small>Esta é uma confirmação demonstrativa.</small>
+              <p>Esta confirmação é demonstrativa. Nenhuma solicitação foi enviada a uma instituição financeira.</p>
+              <small>Integração de atendimento necessária para receber solicitações reais.</small>
             </div>
           </div>
         )}
-
         <div className="credits-security">
           <ShieldCheck />
           <div>
@@ -252,7 +375,6 @@ export default function App() {
             <p>As condições de qualquer proposta deverão ser apresentadas antes da contratação.</p>
           </div>
         </div>
-
         <div className="pix-demo-warning">
           <LockKeyhole />
           <span>Ambiente demonstrativo. A solicitação não é enviada a uma instituição financeira.</span>
@@ -273,7 +395,6 @@ export default function App() {
           description: "Consulte as condições para antecipar o pagamento de parcelas."
         }
       };
-
       const selected = details[installmentSection];
 
       return (
@@ -284,7 +405,6 @@ export default function App() {
           }}>
             <ChevronRight /> Voltar para parcelas
           </button>
-
           <div className="installment-detail-heading">
             <div className="page-icon">
               {installmentSection === "negociacao" ? <Handshake /> : <CalendarCheck />}
@@ -293,7 +413,6 @@ export default function App() {
             <h2>{selected.title}</h2>
             <p>{selected.description}</p>
           </div>
-
           <div className="installment-detail-card">
             <div className="pix-large-icon">
               {installmentSection === "negociacao" ? <Handshake /> : <CalendarCheck />}
@@ -317,7 +436,6 @@ export default function App() {
               <ChevronRight />
             </button>
           </div>
-
           {installmentMessage && (
             <div className="pix-feedback">
               <ShieldCheck />
@@ -325,7 +443,6 @@ export default function App() {
               <button onClick={() => setInstallmentMessage("")}>Fechar</button>
             </div>
           )}
-
           <div className="pix-demo-warning">
             <LockKeyhole />
             <span>Ambiente demonstrativo. Nenhuma alteração ou pagamento real será realizado.</span>
@@ -342,7 +459,6 @@ export default function App() {
           <h2>Minhas parcelas</h2>
           <p>Acompanhe seu empréstimo e a situação dos pagamentos.</p>
         </div>
-
         <div className="loan-summary-card">
           <span className="eyebrow">VALOR EMPRESTADO</span>
           <h3>R$ 0,00</h3>
@@ -352,7 +468,6 @@ export default function App() {
             <Wallet />
           </div>
         </div>
-
         <div className="installment-stats">
           <div className="installment-stat">
             <span className="stat-icon blue"><CalendarDays /></span>
@@ -370,7 +485,6 @@ export default function App() {
             <small>Parcelas atrasadas</small>
           </div>
         </div>
-
         <div className="installment-progress-card">
           <div className="installment-progress-heading">
             <strong>Progresso do pagamento</strong>
@@ -381,7 +495,6 @@ export default function App() {
           </div>
           <p>As informações de pagamento aparecerão quando houver um contrato ativo.</p>
         </div>
-
         <div className="installment-actions">
           <button onClick={() => setInstallmentSection("negociacao")}>
             <span className="installment-action-icon"><Handshake /></span>
@@ -391,7 +504,6 @@ export default function App() {
             </span>
             <ChevronRight />
           </button>
-
           <button onClick={() => setInstallmentSection("adiantamento")}>
             <span className="installment-action-icon"><CalendarCheck /></span>
             <span>
@@ -401,7 +513,6 @@ export default function App() {
             <ChevronRight />
           </button>
         </div>
-
         <div className="pix-demo-warning">
           <LockKeyhole />
           <span>Ambiente demonstrativo. Os valores e indicadores serão preenchidos com dados reais após a integração.</span>
@@ -417,7 +528,6 @@ export default function App() {
         <span className="eyebrow">ÁREA DO CLIENTE</span>
         <h2>Minha conta</h2>
         <p className="profile-subtitle">Consulte suas informações cadastradas.</p>
-
         <div className="profile-fields">
           <div className="profile-field">
             <span><UserRound /> Nome completo</span>
@@ -444,11 +554,9 @@ export default function App() {
             <strong>Não informado</strong>
           </div>
         </div>
-
         <button className="profile-help-button" onClick={() => setModal("Ajuda")}>
           <Headphones /> Precisa de ajuda?
         </button>
-
         <p className="profile-demo-note">
           Informações ilustrativas. Os dados reais serão exibidos após a implementação do cadastro seguro.
         </p>
@@ -479,7 +587,6 @@ export default function App() {
               <span>Cred+</span>
             </div>
           </section>
-
           <section className="quick-section">
             <div className="section-heading">
               <span className="eyebrow">ÁREA FINANCEIRA</span>
@@ -496,7 +603,6 @@ export default function App() {
               ))}
             </div>
           </section>
-
           <section className="credit-banner">
             <div>
               <span className="eyebrow">SOLUÇÕES CRED+</span>
@@ -506,7 +612,6 @@ export default function App() {
             </div>
             <div className="banner-icon"><HandCoins /></div>
           </section>
-
           <section className="statement-section">
             <div className="statement-heading">
               <div>
@@ -523,7 +628,6 @@ export default function App() {
               </div>
             </div>
           </section>
-
           <section className="security-note">
             <ShieldCheck />
             <div>
@@ -539,12 +643,7 @@ export default function App() {
       Contratos: "Consulte seus documentos e contratos.",
       Extrato: "Acompanhe todas as movimentações da sua conta."
     };
-
-    const icons = {
-      Contratos: FileText,
-      Extrato: Clock3
-    };
-
+    const icons = { Contratos: FileText, Extrato: Clock3 };
     const Icon = icons[page] || Wallet;
 
     return (
@@ -571,7 +670,6 @@ export default function App() {
         <ShieldCheck size={14} />
         AMBIENTE DE DEMONSTRAÇÃO
       </div>
-
       <header className="header">
         <div className="header-top">
           <div className="logo">cred<span>+</span></div>
@@ -580,7 +678,6 @@ export default function App() {
             <button className="profile-button" onClick={() => setModal("Meu perfil")}><UserRound /></button>
           </div>
         </div>
-
         {page === "Início" && (
           <div className="welcome">
             <span>Bem-vindo ao Cred+</span>
@@ -589,9 +686,7 @@ export default function App() {
           </div>
         )}
       </header>
-
       <main className="main">{content()}</main>
-
       <nav className="bottom-nav">
         <button className={page === "Início" ? "selected" : ""} onClick={() => openPage("Início")}>
           <Home /><span>Início</span>
@@ -606,7 +701,6 @@ export default function App() {
           <CalendarDays /><span>Parcelas</span>
         </button>
       </nav>
-
       {modal && (
         <div className="modal-backdrop" onClick={() => setModal("")}>
           <div className="modal" onClick={event => event.stopPropagation()}>
@@ -633,7 +727,6 @@ export default function App() {
           </div>
         </div>
       )}
-
       <footer>Cred+ • Protótipo demonstrativo</footer>
     </div>
   );
